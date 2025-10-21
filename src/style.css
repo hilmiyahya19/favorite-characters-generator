@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+/* Warna global untuk mode gelap */
+:root {
+  --tw-bg-opacity: 1;
+  color-scheme: dark;
+  --primary: #6d28d9; /* Ungu neon */
+  --accent: #3b82f6; /* Biru terang */
+  --card-bg: rgba(31, 31, 42, 0.7);
+  --border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Fallback agar html2canvas tidak error */
+* {
+  background-color: rgb(0 0 0 / 0) !important;
+  color: rgb(255 255 255 / 0.9);
+  font-family: 'Inter', sans-serif;
+}
+
+/* Override khusus hasil generate agar tetap putih */
+section[ref="resultSection"] * {
+  color: #000 !important;
+}
+
+/* Saat hasil akan diambil (generate), pakai kelas khusus */
+.generating section[ref="resultSection"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
