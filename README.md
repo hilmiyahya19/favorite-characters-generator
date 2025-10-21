@@ -1,4 +1,3 @@
-````markdown
 # 🌟 Favorite Characters Generator
 
 A simple and elegant web app built with **Vue.js** and **Tailwind CSS** that allows users to create and generate an image grid of their favorite characters.  
