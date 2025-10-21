@@ -49,14 +49,22 @@ watch(localChar, (newVal) => {
   emits('update', newVal)
 }, { deep: true })
 
+// function onImageChange(e) {
+//   const file = e.target.files[0]
+//   if (file) {
+//     const reader = new FileReader()
+//     reader.onload = () => {
+//       localChar.value.image = reader.result
+//     }
+//     reader.readAsDataURL(file)
+//   }
+// }
+
 function onImageChange(e) {
-  const file = e.target.files[0]
+  const file = e.target.files[0];
   if (file) {
-    const reader = new FileReader()
-    reader.onload = () => {
-      localChar.value.image = reader.result
-    }
-    reader.readAsDataURL(file)
+    // Gunakan Object URL agar kompatibel di mobile
+    localChar.value.image = URL.createObjectURL(file);
   }
 }
 </script>
